@@ -1,0 +1,194 @@
+/* Reset and Base Styles */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center; /* Center content vertically for single page app feel */
+    min-height: 100vh; /* Ensure body takes full viewport height */
+    background-color: #f4f7f6; /* Light, neutral background */
+    color: #333;
+    padding: 20px; /* Add some padding around the content */
+}
+
+h1 {
+    color: #2c3e50; /* Darker, more modern heading color */
+    margin-bottom: 25px; /* Increased margin */
+    font-size: 2.5em; /* Larger heading */
+}
+
+/* Controls Styling */
+#controls {
+    margin-bottom: 20px; /* Increased margin */
+    display: flex;
+    align-items: center;
+    gap: 12px; /* Slightly increased gap */
+    padding: 10px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+#controls label {
+    font-size: 1em;
+    color: #555;
+}
+
+#difficulty-select,
+#controls button,
+#actions button {
+    padding: 10px 18px; /* Increased padding */
+    font-size: 1em;     /* Slightly larger font */
+    border: 1px solid #dcdcdc; /* Lighter border */
+    border-radius: 6px; /* Softer radius */
+    cursor: pointer;
+    background-color: #ffffff; /* White background for buttons */
+    color: #333;
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#difficulty-select:hover,
+#controls button:hover,
+#actions button:hover {
+    background-color: #e9e9e9; /* Slightly darker hover */
+    border-color: #c0c0c0;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+#controls button#new-game-btn {
+    background-color: #3498db; /* Blue for primary action */
+    color: white;
+    border-color: #2980b9;
+}
+
+#controls button#new-game-btn:hover {
+    background-color: #2980b9;
+}
+
+/* Sudoku Grid Styling */
+#sudoku-grid {
+    display: grid;
+    grid-template-columns: repeat(9, 45px); /* Slightly larger cells */
+    grid-template-rows: repeat(9, 45px);    /* Slightly larger cells */
+    border: 3px solid #333; /* Thicker main border */
+    border-radius: 5px; /* Rounded corners for the grid */
+    margin-top: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15); /* More pronounced shadow */
+    background-color: #fff; /* White background for the grid itself */
+}
+
+.cell {
+    width: 45px;  /* Match grid definition */
+    height: 45px; /* Match grid definition */
+    border: 1px solid #ddd; /* Lighter cell borders */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.4em; /* Larger font for numbers */
+    box-sizing: border-box;
+}
+
+/* Thicker borders for 3x3 subgrids (applied via JavaScript) */
+/* These will override the .cell border where they apply */
+
+.prefilled {
+    background-color: #e9eff1; /* Softer, more subtle prefilled background */
+    font-weight: bold;
+    color: #2c3e50; /* Dark blue-gray for prefilled numbers */
+}
+
+.input-cell {
+    width: 100%; /* Fill the cell */
+    height: 100%;
+    text-align: center;
+    font-size: inherit; /* Inherit font size from .cell */
+    border: none;
+    outline: none;
+    padding: 0;
+    background-color: transparent;
+    color: #3498db; /* Blue for user-entered numbers */
+    font-weight: normal; /* User numbers not bold initially */
+}
+
+.input-cell:focus {
+    background-color: #d6eaf8; /* Light blue focus, more subtle */
+}
+
+/* Hide number input spinners */
+.input-cell::-webkit-outer-spin-button,
+.input-cell::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.input-cell[type=number] { /* Though we switched to text, keep for robustness if changed back */
+  -moz-appearance: textfield;
+}
+
+/* Invalid Cell Styling - More Prominent */
+.cell.invalid-cell {
+  background-color: #fdd !important; /* Softer red for cell background */
+  position: relative; /* For potential pseudo-elements if needed */
+}
+
+/* Make text in invalid inputs red and bold */
+.cell.invalid-cell .input-cell {
+  color: #c0392b !important; /* Stronger red for text */
+  font-weight: bold !important;
+  background-color: transparent !important; /* Ensure it overrides focus style */
+}
+
+/* Make text in invalid prefilled cells red and bold (defensive) */
+.cell.invalid-cell.prefilled {
+  color: #c0392b !important;
+  font-weight: bold !important;
+  background-color: #fcc !important; /* Slightly different shade for prefilled invalid */
+}
+
+
+/* Actions Bar Styling */
+#actions {
+    margin-top: 20px; /* Increased margin */
+}
+
+#actions button#check-solution-btn {
+    background-color: #2ecc71; /* Green for check solution */
+    color: white;
+    border-color: #27ae60;
+}
+
+#actions button#check-solution-btn:hover {
+    background-color: #27ae60;
+}
+
+/* Responsive adjustments (simple example) */
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+    h1 {
+        font-size: 2em;
+    }
+    #sudoku-grid {
+        grid-template-columns: repeat(9, 35px);
+        grid-template-rows: repeat(9, 35px);
+    }
+    .cell {
+        width: 35px;
+        height: 35px;
+        font-size: 1.1em;
+    }
+    #controls, #actions {
+        flex-direction: column; /* Stack controls on small screens */
+        gap: 8px;
+    }
+    #difficulty-select, #controls button, #actions button {
+        width: 100%; /* Make buttons full width in column layout */
+        padding: 12px;
+    }
+}

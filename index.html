@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sudoku</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Sudoku</h1>
+    <div id="controls">
+        <label for="difficulty-select">Difficulty:</label>
+        <select id="difficulty-select">
+            <option value="easy">Easy</option>
+            <option value="medium" selected>Medium</option>
+            <option value="hard">Hard</option>
+        </select>
+        <button id="new-game-btn">New Game</button>
+    </div>
+    <div id="sudoku-grid"></div>
+    <div id="actions">
+        <button id="check-solution-btn">Check Solution</button>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

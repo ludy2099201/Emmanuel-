@@ -153,17 +153,17 @@ function checkSolution() {
             }
             if (!isPlacementValid(currentPuzzle, cellValue, r, c)) {
                 allCellsValid = false;
-                if (cellDiv) {
+                if (cellDiv && !cellDiv.classList.contains('prefilled')) {
                     cellDiv.classList.add('invalid-cell');
                 }
             }
         }
     }
 
-    if (!isComplete) {
-        alert("The puzzle is not yet complete. Please fill all cells.");
-    } else if (!allCellsValid) {
+    if (!allCellsValid) {
         alert("Some numbers are incorrect. They have been highlighted.");
+    } else if (!isComplete) {
+        alert("The puzzle is not yet complete. Please fill all cells.");
     } else {
         alert("Congratulations! You solved the Sudoku!");
     }
